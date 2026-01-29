@@ -2,8 +2,9 @@ from fastapi import FastAPI, HTTPException
 import joblib
 import numpy as np
 import time
-from api.schemas import StockFeatures
-from api.monitoring import init_clearml_service
+from schemas import StockFeatures
+from monitoring import init_clearml_service
+from pathlib import Path
 
 # App setup
 app = FastAPI(title="Stock Return Prediction API")
@@ -12,7 +13,9 @@ app = FastAPI(title="Stock Return Prediction API")
 task, logger = init_clearml_service()
 
 # Load model
-MODEL_PATH = "notebooks/ensemble_feature_engineered_model.pkl"
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "notebooks" / "ensemble_feature_engineered_model.pkl"
+
 model = joblib.load(MODEL_PATH)
 
 INFERENCE_COUNTER = 0
@@ -79,4 +82,5 @@ def predict(data: StockFeatures):
     except Exception as e:
         logger.report_text(f"Inference error: {str(e)}")
         raise HTTPException(status_code=400, detail=str(e))
+
 
