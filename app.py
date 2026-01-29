@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 import time
 
-API_URL = "http://localhost:8000/predict"
+API_URL =API_URL = "https://your-fastapi-service.onrender.com/predict"
 
 FEATURE_NAMES = [
     "adj_close",
@@ -75,3 +75,4 @@ if st.button("Predict Return", use_container_width=True):
 
     else:
         st.error(f"Prediction failed: {response.text}")
+
