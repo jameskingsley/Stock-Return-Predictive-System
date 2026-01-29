@@ -79,3 +79,4 @@ def predict(data: StockFeatures):
     except Exception as e:
         logger.report_text(f"Inference error: {str(e)}")
         raise HTTPException(status_code=400, detail=str(e))
+
